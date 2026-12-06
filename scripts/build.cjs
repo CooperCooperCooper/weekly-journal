@@ -1,0 +1,17 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..');
+const core=fs.readFileSync(path.join(root,'src/core.js'),'utf8');
+const plugin=fs.readFileSync(path.join(root,'src/plugin.js'),'utf8');
+const embedded=`(() => { const module = {exports:{}}; const exports = module.exports;\n${core}\nreturn module.exports; })()`;
+if((plugin.match(/require\('\.\/core'\)/g)||[]).length!==1)throw new Error('Unexpected core import; refusing to make an incomplete bundle.');
+const output='// Generated from src/. Run npm run build to regenerate.\n'+plugin.replace("require('./core')",embedded);
+new vm.Script(output,{filename:'main.js'});
+const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.json'),'utf8'));
+if(manifest.id!=='weekly-journal-pilot' || !/^\d+\.\d+\.\d+$/.test(manifest.version) || !manifest.isDesktopOnly)throw new Error('Unexpected manifest.');
+const release=path.join(root,'dist',manifest.id+'-'+manifest.version),dest=path.join(release,manifest.id);fs.mkdirSync(dest,{recursive:true});
+for(const name of ['manifest.json','styles.css'])fs.copyFileSync(path.join(root,name),path.join(dest,name));
+fs.writeFileSync(path.join(dest,'main.js'),output);fs.writeFileSync(path.join(root,'main.js'),output);
+const hashes=Object.fromEntries(['main.js','manifest.json','styles.css'].map(name=>[name,crypto.createHash('sha256').update(fs.readFileSync(path.join(dest,name))).digest('hex')]));
+fs.writeFileSync(path.join(release,'SHA256SUMS.json'),JSON.stringify(hashes,null,2)+'\n');
+console.log(`Built ${dest}\n${JSON.stringify(hashes,null,2)}`);

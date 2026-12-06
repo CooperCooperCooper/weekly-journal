@@ -1,0 +1,16 @@
+{
+  "name": "weekly-journal-pilot",
+  "version": "0.5.9",
+  "private": true,
+  "description": "Weekly Journal for Obsidian desktop",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "pretest": "node scripts/build.cjs",
+    "test": "node --test test/*.test.cjs",
+    "fixture": "node scripts/make-fixture.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

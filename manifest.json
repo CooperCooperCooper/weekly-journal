@@ -1,0 +1,9 @@
+{
+  "id": "weekly-journal-pilot",
+  "name": "Weekly Journal",
+  "version": "0.5.9",
+  "minAppVersion": "1.15.1",
+  "description": "Create weekly notes from a template and carry unfinished tasks into the next week.",
+  "author": "Cooper Stephenson",
+  "isDesktopOnly": true
+}

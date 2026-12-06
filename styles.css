@@ -1,0 +1,61 @@
+/* The weekly note uses Obsidian's native editor and typography. */
+.wj-own-heading .inline-title { display:none; }
+.wj-editor-widget { display:flow-root; }
+.wj-setup { padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid var(--background-modifier-border); }
+.wj-setup[hidden] { display:none; }
+.wj-bring-all { max-width:100%; height:auto; min-height:var(--input-height); white-space:normal; text-align:start; }
+.wj-bring-all:focus-visible { outline:2px solid var(--interactive-accent); outline-offset:2px; }
+@media(pointer:coarse) { .wj-bring-all { min-height:44px; } }
+.wj-operation { padding:12px 0; border-bottom:1px solid var(--background-modifier-border); }
+.wj-operation code { display:block; font-size:var(--font-ui-smaller); overflow-wrap:anywhere; }
+.wj-operation button { margin:8px 8px 0 0; }
+.wj-notice-undo { margin-left:6px; }
+.wj-error { color:var(--text-error); }
+
+.wj-settings-group {
+  border:1px solid var(--background-modifier-border);
+  border-radius:var(--radius-l);
+  margin-block:var(--size-4-4);
+  min-width:0;
+}
+.wj-settings-group > h3 {
+  margin:0;
+  padding:var(--size-4-4);
+  border-bottom:1px solid var(--background-modifier-border);
+  font-size:var(--font-ui-medium);
+}
+.wj-settings-rows { padding-inline:var(--size-4-4); }
+.wj-settings-rows .setting-item { background:transparent; box-shadow:none; padding:var(--size-4-4) 0; }
+.wj-settings-rows .wj-template-setting {
+  flex-direction:column;
+  align-items:stretch;
+  gap:var(--size-4-3);
+}
+.wj-template-setting .setting-item-info { margin:0; }
+.wj-template-setting .setting-item-control {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  width:100%;
+  min-width:0;
+  gap:var(--size-4-2);
+}
+.wj-template-setting textarea {
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  height:16em;
+  min-height:10em;
+  resize:vertical;
+  font-family:var(--font-monospace);
+  line-height:1.5;
+}
+.wj-date-examples { font-size:var(--font-ui-small); text-align:start; }
+.wj-date-examples summary { color:var(--text-muted); cursor:pointer; }
+.wj-date-examples dl {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr));
+  gap:var(--size-4-3);
+  margin:var(--size-4-3) 0 0;
+}
+.wj-date-examples dd { margin:0; color:var(--text-muted); }
